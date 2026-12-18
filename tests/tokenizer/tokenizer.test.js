@@ -2,6 +2,12 @@ const fs = require('fs')
 const test = require('tape')
 
 const tokenize = require('../../lib/tokenize')
+const {
+  TOKEN_OPEN_TAG_START,
+  TOKEN_OPEN_TAG_END,
+  TOKEN_TEXT,
+  TOKEN_CLOSE_TAG
+} = require('../../lib/constants/token-types')
 const getDiff = require('../test-helpers').getDiff
 
 const testCases = {
@@ -73,6 +79,23 @@ test('Tokenizer', (t) => {
     t.equal(diff, undefined, testCaseKey)
   })
 
+  t.end()
+})
+
+test('A less-than sign followed by a digit stays in text', (t) => {
+  const expected = [
+    { type: TOKEN_OPEN_TAG_START, content: '<div', startPosition: 0, endPosition: 3 },
+    { type: TOKEN_OPEN_TAG_END, content: '>', startPosition: 4, endPosition: 4 },
+    { type: TOKEN_TEXT, content: '1<2', startPosition: 5, endPosition: 7 },
+    { type: TOKEN_CLOSE_TAG, content: '</div>', startPosition: 8, endPosition: 13 }
+  ]
+
+  t.deepEqual(tokenize('<div>1<2</div>').tokens, expected, 'single chunk')
+
+  const first = tokenize('<div>1<', undefined, { isFinalChunk: false })
+  const last = tokenize('2</div>', first.state)
+
+  t.deepEqual(first.tokens.concat(last.tokens), expected, 'split after the less-than sign')
   t.end()
 })
 
