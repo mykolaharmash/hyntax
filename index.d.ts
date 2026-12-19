@@ -26,6 +26,7 @@ export namespace Tokenizer {
     type AttributeValue = 'tokenizer-context:attribute-value'
     type AttributeValueBare = 'tokenizer-context:attribute-value-bare'
     type AttributeValueWrapped = 'tokenizer-context:attribute-value-wrapped'
+    type Rcdata = 'tokenizer-context:rcdata'
     type ScriptContent = 'tokenizer-context:script-content'
     type StyleContent = 'tokenizer-context:style-content'
     type DoctypeStart = 'tokenizer-context:doctype-start'
@@ -47,6 +48,7 @@ export namespace Tokenizer {
       | AttributeValue
       | AttributeValueBare
       | AttributeValueWrapped
+      | Rcdata
       | ScriptContent
       | StyleContent
       | DoctypeStart
